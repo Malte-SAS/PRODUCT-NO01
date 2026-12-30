@@ -1,0 +1,6 @@
+# 分房间规则：指令与验收归 Codex，产物归 WorkBuddy，LEDGER 双方追加
+# 若 Codex 使用独立 bot 账号，将 instructions/ 与 reviews/ 的 owner 改为 @<codex-bot>
+/instructions/  @Malte-SAS
+/reviews/       @Malte-SAS
+/deliverables/  @Malte-SAS
+/LEDGER.txt     @Malte-SAS

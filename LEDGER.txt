@@ -1,1 +1,5 @@
-
+# LEDGER.txt — append-only 轮次心跳（每行一轮，禁止改写历史行）
+# 格式: round | role | finished_at | ref | status | summary
+# role: codex | workbuddy | system
+# status: instructed | delivered | accepted | rejected | failed | needs-human
+0000 | system | 2026-12-30T00:00:00+08:00 | init | initialized | 任务库初始化
