@@ -1,5 +1,19 @@
 # LEDGER.txt — append-only 轮次心跳（每行一轮，禁止改写历史行）
-# 格式: round | role | finished_at | ref | status | summary
+# 格式: round | role | finished_at | room | ref | status | summary
 # role: codex | workbuddy | system
-# status: instructed | delivered | accepted | rejected | failed | needs-human
-0000 | system | 2026-12-30T00:00:00+08:00 | init | initialized | 任务库初始化
+# room: instructions | deliverables | reviews | system（本行更新的房间，必填）
+# status: instructed | delivered | accepted | rejected | failed | needs-human | initialized
+#
+# 三要素联合判定（只依据最后一行，避免自触发死循环）：
+#   1) 轮次: max_round > 本方本地游标
+#   2) 最后一个发布者: last_role != 本方角色
+#   3) 房间名 + 状态: 命中下列路由表才行动，并据此决定读取房间
+#
+# 路由表（消费方 | 最后房间 | 状态 -> 动作 | 读取房间 | 写入房间）:
+#   workbuddy | instructions | instructed -> execute | instructions/<round>.md | deliverables/<round>/
+#   workbuddy | reviews      | rejected   -> rework  | reviews/<round>.md      | deliverables/<round>/
+#   codex     | deliverables | delivered  -> review  | deliverables/<round>/   | reviews/<round>.md
+#   其余组合（含 accepted / failed / needs-human / initialized）-> idle，不行动
+#
+# 房间写入归属: instructions/, reviews/ -> codex；deliverables/ -> workbuddy；LEDGER.txt 双方追加
+0000 | system | 2026-12-30T00:00:00+08:00 | system | init | initialized | 任务库初始化（v2 房间路由协议）
